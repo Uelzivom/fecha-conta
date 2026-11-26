@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Encontre combinações de lançamentos que fecham um valor-alvo." />
+    <title>Fecha Conta — combinação de valores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>.entry-table-wrap{border:1px solid #dce5df;border-radius:12px;overflow:auto;max-height:365px}.entry-table{border-collapse:collapse;width:100%;min-width:530px}.entry-table th{text-align:left;background:#f5f9f5;color:#68736f;font-size:11px;text-transform:uppercase;padding:10px}.entry-table td{border-top:1px solid #dce5df;padding:5px}.entry-table input{width:100%;border:0;outline:0;background:transparent;padding:8px;font:13px 'DM Sans';color:#17211f;border-radius:6px}.entry-table input:focus{box-shadow:inset 0 0 0 2px #1f6b54}.entry-table th:nth-child(1){width:125px}.entry-table th:nth-child(3){width:115px}.remove-row{border:0;background:none;color:#a6b0ab;font-size:18px;cursor:pointer}.table-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.table-actions span{font-size:12px;color:#68736f}.secondary-button,.copy-button{border:1px solid #dce5df;background:#fff;color:#1f6b54;border-radius:8px;padding:8px 11px;font:600 12px 'DM Sans';cursor:pointer}.copy-button{background:#1f6b54;color:#fff;border-color:#1f6b54}.import-box{margin-top:14px;border-top:1px solid #dce5df;padding-top:12px}.import-box summary{color:#1f6b54;font-size:12px;font-weight:600;cursor:pointer;margin-bottom:10px}.import-box textarea{min-height:90px;margin-bottom:8px}.result-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:14px 0}.copy-status{font-size:12px;color:#1f6b54}.result-table-wrap{overflow:auto;border:1px solid #dce5df;border-radius:10px}.result-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}.result-table th{background:#f5f9f5;color:#68736f;text-align:left;font-size:11px;text-transform:uppercase;padding:10px}.result-table td{border-top:1px solid #dce5df;padding:10px}.result-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}</style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow"><span class="dot"></span> Solver de lançamentos</div>
+        <h1>Encontre os valores que <em>fecham a conta.</em></h1>
+        <p class="lede">Cole seus lançamentos, informe o valor procurado e descubra quais combinações chegam ao total — sem planilha travando.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <div><span class="step">01</span><h2>Seus lançamentos</h2></div>
+            <span class="hint">um por linha</span>
+          </div>
+          <p class="helper">Preencha as colunas abaixo ou cole uma tabela copiada do Excel no campo de importação.</p>
+          <div class="entry-table-wrap"><table class="entry-table"><thead><tr><th>Data</th><th>Histórico</th><th>Valor</th><th></th></tr></thead><tbody id="entriesBody"></tbody></table></div>
+          <div class="table-actions"><button id="addRow" class="secondary-button">+ Adicionar linha</button><span id="entryCount">0 lançamentos reconhecidos</span></div>
+          <details class="import-box"><summary>Colar várias linhas do Excel</summary><textarea id="bulkInput" spellcheck="false" placeholder="Data    Histórico    Valor
+05/01/2026    Venda balcão    125,50
+06/01/2026    Transferência    80,00"></textarea><button id="importRows" class="secondary-button">Importar para as colunas</button></details>
+        </div>
+
+        <div class="panel target-panel">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Valor procurado</h2></div></div>
+          <label for="target">Total a encontrar</label>
+          <div class="currency-input"><span>R$</span><input id="target" inputmode="decimal" placeholder="270,00" /></div>
+          <div class="options">
+            <label for="tolerance">Tolerância <span class="info" title="Permite pequenas diferenças de arredondamento.">?</span></label>
+            <div class="small-input"><input id="tolerance" inputmode="decimal" value="0,00" /><span>R$</span></div>
+          </div>
+          <div class="options">
+            <label for="maxResults">Máximo de combinações</label>
+            <select id="maxResults"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select>
+          </div>
+          <button id="solveButton" class="primary-button"><span>Buscar combinações</span><span class="arrow">→</span></button>
+          <p class="privacy"><span>◉</span> Seus dados ficam neste navegador.</p>
+        </div>
+      </section>
+
+      <section id="results" class="results-panel hidden" aria-live="polite">
+        <div class="results-top"><div><span class="step">03</span><h2>Resultado da busca</h2></div><span id="resultMeta" class="result-meta"></span></div>
+        <div id="resultBody"></div>
+      </section>
+
+      <footer><span>Fecha Conta</span><span>Combinação 0/1 · sem banco de dados</span></footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
